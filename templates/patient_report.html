@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Patient Report</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <!-- External CSS file -->
+    <style>
+      /* External CSS for styling */
+      body {
+        font-family: "Arial", sans-serif;
+        background-color: #f4f9fc; /* Light background color */
+        margin: 0;
+        padding: 0;
+        color: #333;
+      }
+
+      .container {
+        width: 80%;
+        margin: 40px auto;
+        background-color: #fff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        animation: fadeIn 1s ease-out;
+      }
+
+      h2 {
+        text-align: center;
+        font-size: 2.2rem;
+        color: #4a90e2;
+        margin-bottom: 30px;
+        animation: fadeInUp 1s ease-out;
+      }
+
+      .patient-detail {
+        margin: 20px 0;
+        padding: 20px;
+        border-radius: 12px;
+        background-color: #ffffff;
+        border: 1px solid #ddd;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease-in-out;
+      }
+
+      .patient-detail:hover {
+        transform: scale(1.05);
+      }
+
+      .patient-detail h3 {
+        font-size: 1.6rem;
+        color: #4a90e2;
+        margin-bottom: 10px;
+      }
+
+      .patient-detail p {
+        font-size: 1.1rem;
+        margin: 8px 0;
+        color: #555;
+      }
+
+      .diagnosis-positive {
+        color: white;
+        background-color: #e74c3c; /* Red */
+        padding: 5px 10px;
+        border-radius: 5px;
+        display: inline-block;
+      }
+
+      .diagnosis-negative {
+        color: white;
+        background-color: #2ecc71; /* Green */
+        padding: 5px 10px;
+        border-radius: 5px;
+        display: inline-block;
+      }
+
+      .footer {
+        text-align: center;
+        margin-top: 40px;
+        font-size: 0.9rem;
+        color: #777;
+        animation: fadeIn 1.5s ease-out;
+      }
+
+      /* Animations */
+      @keyframes fadeIn {
+        0% {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeInUp {
+        0% {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Responsive Design */
+      @media screen and (max-width: 768px) {
+        .container {
+          width: 90%;
+          padding: 20px;
+        }
+
+        h2 {
+          font-size: 1.8rem;
+        }
+
+        .patient-detail p {
+          font-size: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Patient Health Report</h2>
+
+      {% for patient in patients %}
+      <div class="patient-detail">
+        <h3>Patient ID: {{ patient['patient_id'] }}</h3>
+        <p><strong>Name:</strong> {{ patient['name'] }}</p>
+        <p><strong>Age:</strong> {{ patient['age'] }} years</p>
+        <p><strong>Gender:</strong> {{ patient['gender'] }}</p>
+        <p><strong>Chest Pain:</strong> {{ patient['chest_pain'] }}</p>
+        <p>
+          <strong>Resting Blood Pressure:</strong> {{ patient['resting_bp'] }}
+          mmHg
+        </p>
+        <p><strong>Cholesterol:</strong> {{ patient['cholesterol'] }} mg/dL</p>
+        <p><strong>Fasting Blood Sugar:</strong> {{ patient['fasting_bs'] }}</p>
+        <p><strong>Resting ECG:</strong> {{ patient['rest_ecg'] }}</p>
+        <p><strong>Max Heart Rate:</strong> {{ patient['max_hr'] }} bpm</p>
+        <p>
+          <strong>Exercise Angina:</strong> {{ patient['exercise_angina'] }}
+        </p>
+        <p>
+          <strong>Oldpeak (ST Depression):</strong> {{ patient['oldpeak'] }}
+        </p>
+        <p><strong>Slope:</strong> {{ patient['slope'] }}</p>
+        <p><strong>Vessels:</strong> {{ patient['vessels'] }}</p>
+        <p>
+          <strong>Diagnosis:</strong>
+          <span
+            class="{{ 'diagnosis-positive' if patient['result'] == 'Positive' else 'diagnosis-negative' }} "
+          >
+            {{ patient['result'] }}
+          </span>
+        </p>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="footer">
+      <p>&copy; 2026 HealthCare Report System</p>
+    </div>
+  </body>
+</html>

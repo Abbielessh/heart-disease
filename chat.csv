@@ -1,0 +1,11 @@
+patient_id,patient_name,doctor_id,message,sender,timestamp
+PA646177,Krishna,Pending,hi,Patient,39:52.2
+PA646177,man,PA646177,hello,Doctor,53:12.7
+PA644677,jk,Pending,hello,Patient,2025-03-30 11:23:32.567837
+PA644677,jk,Pending,"Hi
+",Patient,2025-05-13 14:40:11.334744
+PA644677,jk,Pending,"hello
+",Patient,2025-09-02 17:44:31.571791
+PA644677,jk,Pending,hi i am jk,Patient,2025-09-02 17:46:46.928413
+PA644677,jk,PA644677,"hello jk
+",Doctor,2025-09-02 17:47:46.337225

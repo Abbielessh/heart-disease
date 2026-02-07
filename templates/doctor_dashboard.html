@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard</title>
+    <link rel="stylesheet" href="static/style.css">
+    <style>
+        /* Global Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f7fc;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #4A90E2;
+            padding: 15px 30px;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        nav h2 {
+            margin: 0;
+            font-size: 1.8rem;
+        }
+
+        nav a {
+            color: white;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #006FBF;
+        }
+
+        /* Container */
+        .container {
+            padding: 30px;
+            max-width: 1200px;
+            margin: 30px auto;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 1s ease-out;
+        }
+
+        .container h2 {
+            font-size: 2rem;
+            color: #4A90E2;
+            margin-bottom: 20px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table th, table td {
+            padding: 15px;
+            text-align: center;
+            border: 1px solid #ddd;
+            font-size: 1rem;
+            background-color: #fafafa;
+        }
+
+        table th {
+            background-color: #4A90E2;
+            color: white;
+        }
+
+        /* Button Styles */
+        .button {
+            padding: 10px 20px;
+            background-color: #4A90E2;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            text-align: center;
+            display: inline-block;
+            margin: 5px 0;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .button:hover {
+            background-color: #006FBF;
+            transform: scale(1.05);
+        }
+
+        .delete {
+            background-color: #E94E77;
+        }
+
+        .delete:hover {
+            background-color: #D83C5E;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin: 20px;
+            }
+
+            table th, table td {
+                font-size: 14px;
+                padding: 10px;
+            }
+
+            .button {
+                font-size: 0.9rem;
+            }
+
+            nav h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-left">
+            <h2>Doctor Dashboard</h2>
+        </div>
+        <div class="nav-right">
+            <a href="/logout">🚪 Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2>Patients Awaiting Consultation</h2>
+        
+        <!-- Display the doctor's email -->
+        <p><strong>Doctor's Email:</strong> {{ doctor_email }}</p>
+
+        {% if no_patients_message %}
+            <p>{{ no_patients_message }}</p>
+        {% else %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Patient ID</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>Email</th>
+                        <th>Message</th>
+                        <th>Result</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for patient in patients %}
+                        <tr>
+                            <td>{{ patient['patient_id'] }}</td>
+                            <td>{{ patient['name'] }}</td>
+                            <td>{{ patient['age'] }}</td>
+                            <td>{{ patient['gender'] }}</td>
+                            <td>{{ patient['email'] }}</td>
+                            <td>{{ patient['message'] }}</td>
+                            <td>{{ patient['result'] }}</td>
+                            <td>
+                                <!-- View Report Button: Redirects to consultation page -->
+                                <a href="{{ url_for('doctor_chat', patient_id=patient['patient_id']) }}" class="button">Chat Now</a>
+                                <a href="{{ url_for('patient_consultation', patient_id=patient['patient_id']) }}" class="button">View Report</a>
+
+                                <a href="/delete_patient?patient_id={{ patient['patient_id'] }}" class="button delete">Delete</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+    </div>
+</body>
+</html> 

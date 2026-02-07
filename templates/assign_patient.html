@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Assign Doctor to Patient</title>
+    <style>
+      /* Global Styles */
+      body {
+        font-family: "Arial", sans-serif;
+        background-color: #f4f7fc;
+        margin: 0;
+        padding: 0;
+        color: #333;
+      }
+
+      /* Container */
+      .container {
+        width: 100%;
+        max-width: 800px;
+        margin: 50px auto;
+        padding: 20px;
+        background-color: #ffffff;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        animation: fadeIn 1s ease-out;
+      }
+
+      /* Header */
+      h2 {
+        text-align: center;
+        color: #007bff;
+        margin-bottom: 30px;
+      }
+
+      /* Form Styles */
+      label {
+        font-size: 1rem;
+        margin-bottom: 10px;
+        color: #333;
+      }
+
+      select {
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+        font-size: 1rem;
+        box-sizing: border-box;
+      }
+
+      button {
+        width: 100%;
+        padding: 14px;
+        background-color: #4a90e2;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 1rem;
+        transition:
+          background-color 0.3s,
+          transform 0.3s;
+      }
+
+      button:hover {
+        background-color: #006fbf;
+        transform: scale(1.05);
+      }
+
+      /* Animations */
+      @keyframes fadeIn {
+        0% {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Footer */
+      .footer {
+        text-align: center;
+        margin-top: 40px;
+        font-size: 0.9rem;
+        color: #555;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .container {
+          margin: 20px;
+          padding: 15px;
+        }
+
+        select,
+        button {
+          font-size: 0.9rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Assign Doctor to Patient</h2>
+      <form action="/assign_patient" method="POST">
+        <label for="patient_id">Patient ID:</label>
+        <select id="patient_id" name="patient_id" required>
+          {% for patient in patients %}
+          <option value="{{ patient['id'] }}">
+            {{ patient['id'] }} - {{ patient['name'] }}
+          </option>
+          {% endfor %}
+        </select>
+
+        <label for="doctor_email">Doctor Email:</label>
+        <select id="doctor_email" name="doctor_email" required>
+          {% for doctor in doctors %}
+          <option value="{{ doctor['email'] }}">
+            {{ doctor['email'] }} - {{ doctor['name'] }}
+          </option>
+          {% endfor %}
+        </select>
+
+        <button type="submit">Assign Doctor</button>
+      </form>
+    </div>
+
+    <div class="footer">
+      <p>&copy; 2026 HealthCare System</p>
+    </div>
+  </body>
+</html>

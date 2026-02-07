@@ -1,0 +1,85 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.label {
+  font: var(--font-body);
+  font-weight: 500;
+  color: var(--color-neutral-12);
+}
+
+.input {
+  width: 100%;
+}
+
+.forgotPassword {
+  text-align: right;
+  margin-top: calc(-1 * var(--space-3));
+}
+
+.forgotPasswordLink {
+  font: var(--font-caption);
+  color: var(--color-accent-11);
+  text-decoration: none;
+  transition: color 0.2s var(--ease);
+}
+
+.forgotPasswordLink:hover {
+  color: var(--color-accent-9);
+  text-decoration: underline;
+}
+
+.submitButton {
+  width: 100%;
+  margin-top: var(--space-3);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-5) 0;
+  color: var(--color-neutral-10);
+  font: var(--font-caption);
+}
+
+.dividerLine {
+  flex: 1;
+  height: 1px;
+  background: var(--color-neutral-6);
+}
+
+.signupPrompt {
+  text-align: center;
+  font: var(--font-body);
+  color: var(--color-neutral-11);
+}
+
+.signupLink {
+  color: var(--color-accent-11);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s var(--ease);
+}
+
+.signupLink:hover {
+  color: var(--color-accent-9);
+  text-decoration: underline;
+}
+
+.errorMessage {
+  padding: var(--space-3);
+  background: var(--color-error-3);
+  border: 1px solid var(--color-error-6);
+  border-radius: var(--radius-3);
+  color: var(--color-error-11);
+  font: var(--font-caption);
+}

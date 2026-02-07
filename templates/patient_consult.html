@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Chat</title>
+    <link rel="stylesheet" href="static/style.css">
+    <style>
+        /* Global Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f9fc; /* Light background color */
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 700px;
+            padding: 30px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+        }
+
+        h2 {
+            color: #4A90E2; /* Shiny light blue */
+            margin-bottom: 30px;
+            font-size: 2rem;
+            font-weight: bold;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .chat-box {
+            background-color: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-height: 400px;
+            margin-bottom: 20px;
+            overflow-y: auto;
+            background-color: #f9f9f9;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .chat-box p {
+            background-color: #f1f1f1;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            color: #333;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .chat-box p strong {
+            color: #4A90E2;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            background-color: #fafafa;
+            font-size: 1rem;
+            resize: none;
+            min-height: 120px;
+            transition: border-color 0.3s ease;
+        }
+
+        textarea:focus {
+            border-color: #4A90E2; /* Blue focus border */
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: #4A90E2; /* Shiny light blue */
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #006FBF; /* Darker blue on hover */
+            transform: scale(1.05);
+        }
+
+        button:active {
+            background-color: #005BB5; /* Even darker blue on click */
+            transform: scale(0.98);
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 20px;
+            text-decoration: none;
+            background-color: #007bff;
+            color: white;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+            transition: background-color 0.3s ease;
+        }
+
+        .button:hover {
+            background-color: #0056b3;
+        }
+
+        small {
+            color: #999;
+        }
+
+        /* Animation Keyframes */
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            0% {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media screen and (max-width: 768px) {
+            .container {
+                width: 100%;
+                padding: 20px;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .chat-box {
+                max-height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Chat with Doctor</h2>
+
+        <div class="chat-box">
+            {% for msg in messages %}
+                <p><strong>{{ msg.sender }}:</strong> {{ msg.message }} <small>({{ msg.timestamp }})</small></p>
+            {% endfor %}
+        </div>
+
+        <form action="/patient_chat" method="POST">
+            <textarea name="message" placeholder="Type your message..." required></textarea>
+            <button type="submit">Send</button>
+        </form>
+
+        <a href="/dashboard" class="button">Back to Dashboard</a>
+    </div>
+
+</body>
+</html>

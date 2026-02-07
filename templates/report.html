@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Report</title>
+    <link rel="stylesheet" href="static/style.css">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #F3F6FB;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        .container {
+            width: 80%;
+            margin: 40px auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 1s ease-out;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2rem;
+            color: #4A90E2;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .report-box {
+            padding: 20px;
+            border-radius: 12px;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .report-box:hover {
+            transform: scale(1.05);
+        }
+
+        .report-box p {
+            font-size: 1.1rem;
+            margin: 10px 0;
+            color: #555;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 20px;
+            text-decoration: none;
+            background-color: #4A90E2;
+            color: white;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            text-align: center;
+            transition: background-color 0.3s ease;
+        }
+
+        .button:hover {
+            background-color: #006FBF; /* Darker Blue */
+        }
+
+        .button:active {
+            background-color: #005BB5; /* Even Darker Blue */
+        }
+
+        .consult-form {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .back-button {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media screen and (max-width: 768px) {
+            .container {
+                width: 90%;
+                padding: 20px;
+            }
+
+            h2 {
+                font-size: 1.6rem;
+            }
+
+            .report-box p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Heart Disease Prediction Report</h2>
+
+        {% if result is not none %}
+            <div class="report-box">
+                <p><strong>Diagnosis:</strong> {{ 'Negative' if result == 0 else 'Positive' }}</p>
+                <a href="/download_report" class="button">Download Report</a>
+                
+                <div class="consult-form">
+                    <form action="/consult_request" method="POST">
+                        <input type="hidden" name="message" value="Requesting Consultation from Doctor">
+                        <button type="submit" class="button">💬 Consult Doctor</button>
+                    </form>
+                </div>
+            </div>
+        {% else %}
+            <p>No reports available. Perform a prediction first.</p>
+        {% endif %}
+        
+        <div class="back-button">
+            <a href="/dashboard" class="button">Back to Dashboard</a>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Active Patients</title>
+</head>
+<body>
+    <h1>Active Patients</h1>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Patient ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Status</th>
+                <th>Assign Doctor</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for patient in patients.itertuples() %}
+                <tr>
+                    <td>{{ patient.patient_id }}</td>
+                    <td>{{ patient.name }}</td>
+                    <td>{{ patient.age }}</td>
+                    <td>{{ patient.gender }}</td>
+                    <td>{{ patient.get('assigned_message', 'Not Assigned') }}</td>
+                    <td>
+                        {% if patient.get('assigned_message', '') == 'Not Assigned' %}
+                            <form action="{{ url_for('assign_patient_to_doctor') }}" method="get">
+                                <input type="hidden" name="patient_id" value="{{ patient.patient_id }}">
+                                <button type="submit">Assign Doctor</button>
+                            </form>
+                        {% else %}
+                            Assigned to: {{ patient.doctor_assigned }}
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

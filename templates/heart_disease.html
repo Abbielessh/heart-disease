@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Disease Form</title>
+    <link rel="stylesheet" href="static/style.css"> <!-- External CSS -->
+    <style>
+        /* Global Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #F3F6FB;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        /* Container */
+        .container {
+            width: 80%;
+            max-width: 900px;
+            margin: 50px auto;
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 1s ease-out;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2rem;
+            color: #4A90E2;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        /* Form Group Styling */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-size: 1rem;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: bold;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-size: 1rem;
+            background-color: #fafafa;
+            color: #333;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        input[type="text"]:focus {
+            border-color: #4A90E2;
+            outline: none;
+            box-shadow: 0 0 8px rgba(74, 144, 226, 0.6);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: #4A90E2; /* Shiny light blue */
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            margin-top: 20px; /* Added margin to ensure space around button */
+            grid-column: span 2; /* Make button span across both columns */
+        }
+
+        button:hover {
+            background-color: #006FBF; /* Darker blue on hover */
+            transform: scale(1.05);
+        }
+
+        /* Back to Dashboard Link */
+        .back-to-dashboard {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1rem;
+            color: #007bff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .back-to-dashboard:hover {
+            color: #006FBF;
+            text-decoration: underline;
+        }
+
+        /* Two-Column Layout */
+        .form-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* Two equal columns */
+            gap: 20px; /* Space between columns */
+            grid-template-rows: auto; /* Automatically adjusts row height */
+        }
+
+        .form-group {
+            width: 100%;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px;
+                margin: 20px;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            input[type="text"] {
+                padding: 12px;
+                font-size: 0.9rem;
+            }
+
+            button {
+                font-size: 1rem;
+            }
+
+            /* Stack columns on smaller screens */
+            .form-container {
+                grid-template-columns: 1fr; /* Single column on small screens */
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Patient Heart Disease Information</h2>
+
+        <form method="POST" class="form-container">
+            <div class="form-group">
+                <label for="patient_id">Patient ID</label>
+                <input type="text" name="patient_id" id="patient_id" value="{{ patient['patient_id'] }}" readonly>
+            </div>
+
+            <div class="form-group">
+                <label for="age">Age</label>
+                <input type="text" name="age" id="age" required>
+            </div>
+
+            <div class="form-group">
+                <label for="gender">Gender</label>
+                <input type="text" name="gender" id="gender" required>
+            </div>
+
+            <div class="form-group">
+                <label for="chest_pain">Chest Pain (1-4)</label>
+                <input type="text" name="chest_pain" id="chest_pain" required>
+            </div>
+
+            <div class="form-group">
+                <label for="resting_bp">Resting Blood Pressure</label>
+                <input type="text" name="resting_bp" id="resting_bp" required>
+            </div>
+
+            <div class="form-group">
+                <label for="cholesterol">Cholesterol</label>
+                <input type="text" name="cholesterol" id="cholesterol" required>
+            </div>
+
+            <div class="form-group">
+                <label for="fasting_bs">Fasting Blood Sugar</label>
+                <input type="text" name="fasting_bs" id="fasting_bs" required>
+            </div>
+
+            <div class="form-group">
+                <label for="rest_ecg">Resting Electrocardiographic</label>
+                <input type="text" name="rest_ecg" id="rest_ecg" required>
+            </div>
+
+            <div class="form-group">
+                <label for="max_hr">Max Heart Rate</label>
+                <input type="text" name="max_hr" id="max_hr" required>
+            </div>
+
+            <div class="form-group">
+                <label for="exercise_angina">Exercise Angina</label>
+                <input type="text" name="exercise_angina" id="exercise_angina" required>
+            </div>
+
+            <div class="form-group">
+                <label for="oldpeak">Oldpeak</label>
+                <input type="text" name="oldpeak" id="oldpeak" required>
+            </div>
+
+            <div class="form-group">
+                <label for="slope">Slope</label>
+                <input type="text" name="slope" id="slope" required>
+            </div>
+
+            <div class="form-group">
+                <label for="vessels">Vessels</label>
+                <input type="text" name="vessels" id="vessels" required>
+            </div>
+
+            <div class="form-group">
+                <button type="submit" class="submit-btn">Submit</button>
+            </div>
+        </form>
+
+        <!-- Back to Dashboard Link -->
+        <a href="/dashboard" class="back-to-dashboard">Back to Dashboard</a>
+    </div>
+
+</body>
+</html>

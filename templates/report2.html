@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download Medical Report</title>
+    <link rel="stylesheet" href="static/style.css">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f7fc; /* Light background color */
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 80%;
+            margin: auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+        }
+
+        h2 {
+            color: #4A90E2; /* Shiny Light Blue */
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #4A90E2; /* Shiny Light Blue */
+            color: white;
+        }
+
+        .graphs {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .graph-container {
+            width: 80%;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+
+        img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 25px;
+            margin: 20px;
+            background-color: #4A90E2; /* Shiny Light Blue */
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .button:hover {
+            background-color: #006FBF; /* Darker Blue on Hover */
+        }
+
+        .button:active {
+            background-color: #005BB5; /* Even Darker Blue on Click */
+        }
+
+        @media screen and (max-width: 768px) {
+            .container {
+                width: 100%;
+                padding: 15px;
+            }
+
+            .graphs {
+                gap: 15px;
+            }
+
+            .graph-container {
+                width: 100%;
+            }
+
+            .button {
+                width: 100%;
+                padding: 15px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <script>
+                alert("{{ message }}");
+            </script>
+          {% endif %}
+        {% endwith %}
+
+        <h2>Patient Medical Report</h2>
+
+        <table>
+            <tr>
+                <th>Patient ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Diagnosis</th>
+                <th>Blood Pressure</th>
+                <th>Cholesterol</th>
+                <th>Max Heart Rate</th>
+            </tr>
+            <tr>
+                <td>{{ patient_id }}</td>
+                <td>{{ patient_name }}</td>
+                <td>{{ patient_age }}</td>
+                <td>{{ patient_gender }}</td>
+                <td>{{ 'Positive' if result == 1 else 'Negative' }}</td>
+                <td>{{ blood_pressure }}</td>
+                <td>{{ cholesterol }}</td>
+                <td>{{ max_hr }}</td>
+            </tr>
+        </table>
+
+        <h3 style="color: #4A90E2;">Health Metrics Analysis</h3>
+
+        <div class="graphs">
+            <div class="graph-container">
+                <h4 style="color: #4A90E2;">Abnormal vs Normal Health Metrics (Bar Chart)</h4>
+                <img src="data:image/png;base64,{{ graph_bar }}" alt="Health Metrics Bar Chart">
+            </div>
+            <div class="graph-container">
+                <h4 style="color: #4A90E2;">Vital Sign Trends (Line Chart)</h4>
+                <img src="data:image/png;base64,{{ graph_line }}" alt="Vital Sign Line Chart">
+            </div>
+            <div class="graph-container">
+                <h4 style="color: #4A90E2;">Heart Rate vs Age Distribution (Scatter Plot)</h4>
+                <img src="data:image/png;base64,{{ graph_scatter }}" alt="Heart Rate vs Age Scatter Plot">
+            </div>
+        </div>
+
+        <a href="/generate_pdf" class="button">📄 Download PDF Report</a>
+        <a href="/dashboard" class="button">🏠 Back to Dashboard</a>
+    </div>
+
+</body>
+</html>

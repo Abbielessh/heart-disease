@@ -1,0 +1,86 @@
+.container {
+  min-height: 100vh;
+  display: flex;
+  background: linear-gradient(135deg, var(--color-accent-1) 0%, var(--color-accent-2) 100%);
+}
+
+.leftPanel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8);
+  background: linear-gradient(135deg, var(--color-accent-9) 0%, var(--color-accent-10) 100%);
+  color: var(--color-accent-contrast);
+}
+
+.brandLogo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-7);
+}
+
+.brandIcon {
+  width: 48px;
+  height: 48px;
+}
+
+.brandText {
+  font: var(--font-display);
+}
+
+.brandDescription {
+  text-align: center;
+  max-width: 400px;
+  font: var(--font-subheading);
+  opacity: 0.95;
+}
+
+.rightPanel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8);
+}
+
+.formCard {
+  background: var(--color-neutral-1);
+  border-radius: var(--radius-5);
+  padding: var(--space-8);
+  box-shadow: var(--shadow-4);
+  width: 100%;
+  max-width: 480px;
+}
+
+.formHeader {
+  text-align: center;
+  margin-bottom: var(--space-7);
+}
+
+.formTitle {
+  font: var(--font-heading);
+  color: var(--color-neutral-12);
+  margin-bottom: var(--space-2);
+}
+
+.formSubtitle {
+  font: var(--font-body);
+  color: var(--color-neutral-11);
+}
+
+@media (max-width: 968px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .leftPanel {
+    padding: var(--space-6) var(--space-5);
+  }
+
+  .rightPanel {
+    padding: var(--space-6) var(--space-5);
+  }
+}
